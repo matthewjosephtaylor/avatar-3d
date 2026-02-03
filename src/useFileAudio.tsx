@@ -7,12 +7,18 @@ export const useFileAudio = (activate: boolean) => {
     playWavFile: undefined as undefined | ((wavUrl: string) => Promise<void>),
   });
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     if (activate && !state.analyserNode) {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         const { analyserNode, playWavFile } = createAudioPlayer();
         setState((s) => ({ ...s, analyserNode, playWavFile }));
       }, 1000);
     }
-  }, [activate]);
+    return () => {
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [activate, state.analyserNode]);
   return { analyserNode: state.analyserNode, playWavFile: state.playWavFile };
 };

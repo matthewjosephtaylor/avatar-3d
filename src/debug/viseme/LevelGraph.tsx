@@ -18,9 +18,9 @@ const LevelGraph: React.FC<LevelGraphProps> = ({ name, value }) => {
       return;
     }
     // Auto-balance the range by updating min and max based on the current value
-    if (value < minValue) setMinValue(value);
-    if (value > maxValue) setMaxValue(value);
-  }, [value, minValue, maxValue]);
+    setMinValue((prev) => (value < prev ? value : prev));
+    setMaxValue((prev) => (value > prev ? value : prev));
+  }, [value]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
