@@ -106,7 +106,7 @@ export const Avatar3d = memo(
         return () => {
           meydaAnalyzer.stop();
         };
-      }, [analyserNode, ref.current, showControls, modelLoaded, path]);
+      }, [analyserNode, showControls, modelLoaded, path]);
 
       const modelFormat = path.endsWith(".vrm") ? "vrm" : "gltf";
 
@@ -172,6 +172,8 @@ export const Avatar3d = memo(
                 console.log("disposing scene");
                 humanoid.destroy();
                 anims.destroy();
+                ref.current.humanoid = undefined;
+                setModelLoaded(false);
               };
             }}
           />
