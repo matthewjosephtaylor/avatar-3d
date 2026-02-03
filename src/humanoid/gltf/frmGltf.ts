@@ -98,9 +98,15 @@ export const fromGltf = async ({
       updateGltfPhonemeLevels({ model, levels });
     },
 
-    setAnimation: async (animationUrl) => {},
-    setExpression: (expression, value = 0.5) => {},
+    setAnimation: async (animationUrl) => {
+      console.warn("setAnimation is not supported for GLTF models");
+    },
+    setExpression: (expression, value = 0.5) => {
+      console.warn("setExpression is not supported for GLTF models");
+    },
     getExpressions: () => {
+      // GLTF models do not have a standard expression system like VRM models,
+      // so we return an empty array to indicate no expressions are available.
       return [];
     },
   };
