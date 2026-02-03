@@ -8,14 +8,14 @@ export const useAudioInput = (
   const animationFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const processAudio = () => {
-      if (!analyserNode) {
-        console.warn("No analyser node available for processing");
-        return;
-      }
+    // Only start the loop if both dependencies are available
+    if (!vrm || !analyserNode) {
+      return;
+    }
 
-      if (!vrm) {
-        console.warn("No VRM model available for audio processing");
+    const processAudio = () => {
+      // If dependencies become unavailable, stop scheduling further frames
+      if (!vrm || !analyserNode) {
         return;
       }
 
@@ -42,9 +42,8 @@ export const useAudioInput = (
     animationFrameRef.current = requestAnimationFrame(processAudio);
 
     return () => {
-      if (animationFrameRef.current) {
+      if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current);
-        console.log("Audio processing stopped");
       }
     };
   }, [analyserNode, vrm]);
