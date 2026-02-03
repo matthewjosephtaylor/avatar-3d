@@ -6,14 +6,22 @@ export const useMicAudio = (activate: boolean) => {
     analyserNode: undefined as undefined | AnalyserNode,
   });
   useEffect(() => {
+    let mounted = true;
     if (activate && !state.analyserNode) {
-      getMicAudio(
-        "e18767886adb9583a29268deeae90b9e36fcfb273504d3a9893f40d604aa6c71"
-      ).then(({ analyserNode }) => {
-        setState((s) => ({ ...s, analyserNode }));
-      });
+      getMicAudio()
+        .then(({ analyserNode }) => {
+          if (mounted) {
+            setState((s) => ({ ...s, analyserNode }));
+          }
+        })
+        .catch((err) => {
+          console.warn("useMicAudio: failed to get microphone audio", err);
+        });
     }
-  }, [activate]);
+    return () => {
+      mounted = false;
+    };
+  }, [activate, state.analyserNode]);
   return state.analyserNode;
 };
 
