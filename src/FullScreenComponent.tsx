@@ -15,7 +15,7 @@ const FullScreenComponent = () => {
   const [state, setState] = React.useState({
     show: true,
     morphs: [] as string[],
-    path: " ./fem.vrm",
+    path: "./fem.vrm",
   });
   const micAnalyserNode = useMicAudio(state.show);
   const { analyserNode: fileAnalyserNode, playWavFile } = useFileAudio(
