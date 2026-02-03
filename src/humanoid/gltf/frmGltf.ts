@@ -9,7 +9,7 @@ import {
   type ModelPath,
 } from "@mjt-engine/babs";
 import { produce } from "immer";
-import { animateBlink, type EyeControls } from "../animation/animateBlink";
+import { createBlinkController, type EyeControls } from "../animation/animateBlink";
 import type { PhonemeLevels } from "../audio/calculateVisemeLevels";
 import type { Humanoid } from "./Humanoid";
 import { applyGltfModelFixes } from "./applyGltfModelFixes";
@@ -84,6 +84,10 @@ export const fromGltf = async ({
       return eyeControlsState;
     },
   };
+
+  // Create a blink controller with its own independent state for this humanoid instance
+  const updateBlink = createBlinkController(controls);
+
   return {
     destroy: () => {
       scene.dispose();
@@ -92,7 +96,7 @@ export const fromGltf = async ({
     gltfModel: model,
     updateTick: ({ tick }) => {
       scene.render();
-      animateBlink(controls, tick?.deltaMs / 1000);
+      updateBlink(tick?.deltaMs / 1000);
     },
     updatePhonemeLevels: ({ analyserNode, phonemeLevels: levels }) => {
       updateGltfPhonemeLevels({ model, levels });
